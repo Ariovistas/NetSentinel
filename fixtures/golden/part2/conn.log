@@ -1,0 +1,2 @@
+{"ts":1772445630.0,"uid":"CgH8","id.orig_h":"192.0.2.13","id.orig_p":50500,"id.resp_h":"198.51.100.20","id.resp_p":443,"proto":"tcp","service":"ssl","duration":0.3,"orig_bytes":500,"resp_bytes":700,"conn_state":"SF","orig_pkts":4,"resp_pkts":4}
+{"ts":1772445790.0,"uid":"CgI9","id.orig_h":"192.0.2.10","id.orig_p":51544,"id.resp_h":"198.51.100.20","id.resp_p":443,"proto":"tcp","service":"ssl","duration":0.2,"orig_bytes":220,"resp_bytes":330,"conn_state":"SF","orig_pkts":3,"resp_pkts":3}

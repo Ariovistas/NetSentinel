@@ -1,0 +1,151 @@
+# Capability registry for NetSentinel 1.0.0, following the design plan ("Capability registry and dependencies").
+# Each capability lists where it lives, how far this release takes it, and three verification tests (A/B/C).
+# tests/test_registry.py checks that every listed test exists, so this file cannot drift from the suite.
+# status: implemented = works end to end in this repo; partial = a reduced form, see note; deferred = not built.
+
+capabilities:
+  - id: C001
+    name: Authorization and enrollment
+    status: implemented
+    modules: [workspace.py, api.py]
+    tests:
+      A: tests/test_workspace.py::test_attestation_is_required
+      B: tests/test_workspace.py::test_enrollment_is_one_use
+      C: tests/test_workspace.py::test_capture_check_denies_synthetic_and_offline
+  - id: C002
+    name: Offline import
+    status: implemented
+    modules: [ingest.py, api.py, cli.py]
+    tests:
+      A: tests/test_ingest_and_contract.py::test_import_rerun_creates_a_distinct_dataset
+      B: tests/test_api_ext.py::test_import_inline_and_replay
+      C: tests/test_api_ext.py::test_import_base64_and_validation
+  - id: C003
+    name: Passive sensor
+    status: partial
+    note: The collector tails Zeek JSON and Suricata EVE files written by an existing sensor. It never opens a capture interface; the plan's Rust capture reader is not built.
+    modules: [collector.py]
+    tests:
+      A: tests/test_collector.py::test_partial_lines_wait_for_newline
+      B: tests/test_collector.py::test_rotation_and_truncation_start_new_epochs
+      C: tests/test_collector.py::test_backpressure_stops_reading
+  - id: C004
+    name: Durable transport
+    status: implemented
+    modules: [collector.py, ingest.py]
+    tests:
+      A: tests/test_collector.py::test_retry_resends_same_batch_id_and_server_dedupes
+      B: tests/test_collector.py::test_server_errors_back_off_then_succeed
+      C: tests/test_ingest_and_contract.py::test_changed_digest_under_same_batch_id_is_conflict
+  - id: C005
+    name: Canonical normalization
+    status: implemented
+    modules: [ingest.py, schema.py, communityid.py]
+    tests:
+      A: tests/test_normalize.py::test_ipv6_is_canonicalised
+      B: tests/test_normalize.py::test_missing_counters_stay_unknown_not_zero
+      C: tests/test_communityid.py::test_reference_vectors
+  - id: C006
+    name: Time and coverage
+    status: implemented
+    modules: [analysis.py, features.py]
+    tests:
+      A: tests/test_ingest_and_contract.py::test_measured_zero_is_distinct_from_no_data
+      B: tests/test_detectors.py::test_degraded_minutes_are_marked_on_windows
+      C: tests/test_features.py::test_windows_carry_version_coverage_and_finality
+  - id: C007
+    name: Durable ledger and search
+    status: implemented
+    modules: [store.py, casework.py]
+    tests:
+      A: tests/test_store.py::test_beta_database_upgrades_in_place
+      B: tests/test_api.py::test_cursor_pagination_is_stable_and_tamper_proof
+      C: tests/test_api.py::test_query_bounds
+  - id: C008
+    name: Flow and protocol views
+    status: implemented
+    modules: [analysis.py, api.py, static/app.js]
+    tests:
+      A: tests/test_api_ext.py::test_windows_and_features
+      B: tests/test_api_ext.py::test_overview_summarises_everything
+      C: tests/test_api.py::test_overview_and_ui
+  - id: C009
+    name: Passive inventory
+    status: implemented
+    modules: [casework.py, api.py]
+    tests:
+      A: tests/test_casework_ext.py::test_asset_detail
+      B: tests/test_api_ext.py::test_assets_and_topology
+      C: tests/test_detectors.py::test_feature_vectors_have_every_feature
+  - id: C010
+    name: Observed topology
+    status: implemented
+    modules: [api.py, casework.py, static/app.js]
+    tests:
+      A: tests/test_api_ext.py::test_assets_and_topology
+      B: tests/test_casework_ext.py::test_evidence_graph_links_detection_addresses_and_events
+      C: tests/test_api_ext.py::test_detections_filters
+  - id: C011
+    name: Aggregates and baselines
+    status: implemented
+    modules: [features.py, rarity.py]
+    tests:
+      A: tests/test_features.py::test_worker_publishes_every_dirty_bucket_once
+      B: tests/test_features.py::test_late_record_mid_run_is_left_dirty
+      C: tests/test_detectors.py::test_update_wave_to_shared_cdn_is_not_a_beacon
+  - id: C012
+    name: Statistical anomaly
+    status: implemented
+    modules: [rarity.py, detect.py]
+    tests:
+      A: tests/test_detectors.py::test_beacon_facts_describe_the_series
+      B: tests/test_detectors.py::test_dns_tunnel_facts
+      C: tests/test_detectors.py::test_backup_to_internal_nas_is_not_an_upload_alert
+  - id: C013
+    name: ML lifecycle
+    status: implemented
+    modules: [iforest.py, models.py]
+    tests:
+      A: tests/test_models.py::test_split_is_chronological_and_disjoint
+      B: tests/test_models.py::test_promote_retires_previous_and_rollback_restores_it
+      C: tests/test_models.py::test_tampered_artifact_disables_scoring
+  - id: C014
+    name: Alert correlation
+    status: implemented
+    modules: [detect.py, evaluation.py]
+    tests:
+      A: tests/test_detectors.py::test_every_labelled_incident_is_caught
+      B: tests/test_detectors.py::test_refresh_is_idempotent
+      C: tests/test_detectors.py::test_detections_carry_coverage_and_evidence
+  - id: C015
+    name: Investigation workspace
+    status: implemented
+    modules: [casework.py, api.py, static/app.js]
+    tests:
+      A: tests/test_casework_ext.py::test_investigation_lifecycle
+      B: tests/test_api_ext.py::test_investigation_api_with_version_conflict
+      C: tests/test_casework_ext.py::test_note_strips_control_characters
+  - id: C016
+    name: Alerts, review and export
+    status: implemented
+    modules: [casework.py, api.py]
+    tests:
+      A: tests/test_api.py::test_review_versions_and_conflict
+      B: tests/test_api.py::test_redacted_export_and_csv_formula_escaping
+      C: tests/test_api_ext.py::test_unredacted_export_needs_admin
+  - id: C017
+    name: Authentication, privacy and retention
+    status: implemented
+    modules: [workspace.py, api.py, admin.py]
+    tests:
+      A: tests/test_api_ext.py::test_cookie_writes_need_csrf
+      B: tests/test_api_ext.py::test_wrong_password_and_throttle
+      C: tests/test_admin.py::test_retention_apply_purges_and_marks_evidence
+  - id: C018
+    name: Administration, backup and operations
+    status: implemented
+    modules: [admin.py, cli.py, store.py]
+    tests:
+      A: tests/test_admin.py::test_tampered_backup_fails_verification
+      B: tests/test_cli.py::test_backup_verify_restore_round_trip
+      C: tests/test_admin.py::test_metrics_are_prometheus_text_without_addresses

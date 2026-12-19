@@ -1,0 +1,49 @@
+# docker compose up --build   ->  console on http://127.0.0.1:8027/
+# The first start loads the synthetic office scenario (no real traffic is read or captured).
+# Sign-in details are in /data/credentials.json inside the volume:
+#   docker compose exec netsentinel cat /data/credentials.json
+services:
+  netsentinel:
+    build: .
+    image: netsentinel:1.0.0
+    ports:
+      - "127.0.0.1:8027:8027"
+    volumes:
+      - netsentinel-data:/data
+    environment:
+      # Optional: choose the console admin password instead of a generated one (never stored on disk).
+      NETSENTINEL_ADMIN_PASSWORD: ${NETSENTINEL_ADMIN_PASSWORD:-}
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+  # Optional file-tailing collector. Enable with: docker compose --profile collector up
+  # It reads Zeek JSON / Suricata EVE files from ./sensor-logs (never a network interface).
+  # Register a sensor in the console (Sensors & scopes), then set NETSENTINEL_ENROLL_CODE once.
+  collector:
+    profiles: [collector]
+    image: netsentinel:1.0.0
+    depends_on: [netsentinel]
+    volumes:
+      - ./sensor-logs:/logs:ro
+      - collector-spool:/spool
+    environment:
+      NETSENTINEL_ENROLL_CODE: ${NETSENTINEL_ENROLL_CODE:-}
+    command: >
+      sh -c 'if [ -n "$$NETSENTINEL_ENROLL_CODE" ]; then
+               exec netsentinel collect --dir /logs --server http://netsentinel:8027 --spool /spool/spool.db --enroll "$$NETSENTINEL_ENROLL_CODE" --loop;
+             else
+               exec netsentinel collect --dir /logs --server http://netsentinel:8027 --spool /spool/spool.db; fi'
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    restart: unless-stopped
+
+volumes:
+  netsentinel-data:
+  collector-spool:

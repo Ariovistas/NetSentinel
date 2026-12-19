@@ -1,0 +1,2 @@
+{"ts":"2026-03-02T10:00:04.000000Z","uid":"CgB2","id.orig_h":"192.0.2.10","id.orig_p":53000,"id.resp_h":"198.51.100.53","id.resp_p":53,"proto":"udp","trans_id":4242,"query":"updates.example.test","qtype_name":"A","rcode_name":"NOERROR","rtt":0.02,"answers":["198.51.100.20","updates-cdn.example.test"]}
+#separator \x09

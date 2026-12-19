@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetSentinel</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+  <div id="login" class="login" hidden>
+    <form id="login-form" class="login-card" autocomplete="on">
+      <div class="brand big"><span class="logo" aria-hidden="true"></span>NetSentinel</div>
+      <p class="muted">Passive, coverage-aware network observability over synthetic or authorized telemetry.</p>
+      <label>Username <input name="username" autocomplete="username" required maxlength="64" value="admin"></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required maxlength="256"></label>
+      <button type="submit" class="primary">Sign in</button>
+      <p id="login-error" class="error" role="alert"></p>
+      <p class="muted small">The demo prints the admin password; it is also in <code>credentials.json</code> in the workspace folder.</p>
+    </form>
+  </div>
+
+  <div id="shell" class="shell" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>NetSentinel</div>
+      <div id="ws-name" class="ws"></div>
+      <div class="spacer"></div>
+      <span id="role" class="pill"></span>
+      <button id="theme" class="ghost" type="button" title="Toggle light and dark">Theme</button>
+      <button id="signout" class="ghost" type="button">Sign out</button>
+    </header>
+    <nav class="sidenav" aria-label="Sections">
+      <a href="#/overview" data-view="overview">Overview</a>
+      <a href="#/traffic" data-view="traffic">Traffic</a>
+      <a href="#/detections" data-view="detections">Detections</a>
+      <a href="#/investigations" data-view="investigations">Investigations</a>
+      <a href="#/assets" data-view="assets">Assets</a>
+      <a href="#/topology" data-view="topology">Topology</a>
+      <a href="#/sensors" data-view="sensors">Sensors &amp; scopes</a>
+      <a href="#/models" data-view="models">Models</a>
+      <a href="#/admin" data-view="admin">Admin</a>
+      <div class="navfoot muted small">Synthetic or authorized telemetry only. No packet capture in this release.</div>
+    </nav>
+    <main id="main" class="main" tabindex="-1"></main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

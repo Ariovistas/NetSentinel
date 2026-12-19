@@ -1,0 +1,277 @@
+{
+  "schema": "ns.eval.v1",
+  "netsentinel": "1.0.0",
+  "feature_version": "fv1",
+  "scenario": {
+    "scenario": "office",
+    "seed": 27,
+    "start": "2026-03-10T08:00:00Z",
+    "minutes": 240,
+    "hosts": 19,
+    "events": 34800
+  },
+  "timing_seconds": {
+    "import": 3.43,
+    "features_and_rules": 1.02,
+    "train": 0.51,
+    "score_and_correlate": 1.29,
+    "events_per_second_import": 10133
+  },
+  "model": {
+    "id": "2ce72365-df1a-486a-be65-be83d4600a2f",
+    "report": {
+      "split": {
+        "train_end": "2026-03-10T10:22:00.000000Z",
+        "validation_end": "2026-03-10T11:11:00.000000Z",
+        "first": "2026-03-10T08:00:00.000000Z",
+        "last": "2026-03-10T11:56:00.000000Z",
+        "train_windows": 2602,
+        "validation_windows": 865,
+        "test_windows": 869,
+        "train_assets": 19
+      },
+      "threshold": {
+        "value": 0.691161,
+        "rule": "validation score quantile 0.99"
+      },
+      "validation_alert_rate": 0.0058,
+      "test_alert_rate": 0.0081,
+      "test_score_quantiles": {
+        "0.5": 0.4309,
+        "0.9": 0.5344,
+        "0.99": 0.6884
+      },
+      "runtime": {
+        "python": "3.13.18",
+        "netsentinel": "1.0.0",
+        "seed": 27,
+        "n_trees": 100,
+        "sample_size": 256,
+        "range_margin": 0.5
+      },
+      "limitations": "Unsupervised rarity score over one dataset. It does not identify attacks, and it will flag rare but benign work. Labels in the evaluation harness are synthetic."
+    }
+  },
+  "incidents": {
+    "incidents": [
+      {
+        "incident": "beacon",
+        "src_ip": "192.0.2.41",
+        "expected": [
+          "beacon_periodicity",
+          "signature"
+        ],
+        "caught_by": [
+          "beacon_periodicity",
+          "signature"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      },
+      {
+        "incident": "port_scan",
+        "src_ip": "192.0.2.23",
+        "expected": [
+          "signature",
+          "baseline_anomaly",
+          "ml_anomaly"
+        ],
+        "caught_by": [
+          "baseline_anomaly",
+          "ml_anomaly",
+          "signature"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      },
+      {
+        "incident": "dns_tunnel",
+        "src_ip": "192.0.2.27",
+        "expected": [
+          "dns_tunnel",
+          "ml_anomaly"
+        ],
+        "caught_by": [
+          "dns_tunnel",
+          "ml_anomaly"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      },
+      {
+        "incident": "dga_nxdomain",
+        "src_ip": "192.0.2.35",
+        "expected": [
+          "nxdomain_burst",
+          "ml_anomaly"
+        ],
+        "caught_by": [
+          "ml_anomaly",
+          "nxdomain_burst"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      },
+      {
+        "incident": "exfil_upload",
+        "src_ip": "192.0.2.29",
+        "expected": [
+          "upload_volume",
+          "ml_anomaly"
+        ],
+        "caught_by": [
+          "beacon_periodicity",
+          "ml_anomaly",
+          "upload_volume"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      },
+      {
+        "incident": "legacy_tls",
+        "src_ip": "192.0.2.38",
+        "expected": [
+          "tls_legacy"
+        ],
+        "caught_by": [
+          "beacon_periodicity",
+          "tls_legacy"
+        ],
+        "detected": true,
+        "expected_family_hit": true
+      }
+    ],
+    "families": {
+      "signature": {
+        "detections": 3,
+        "true_positive": 3,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "baseline_anomaly": {
+        "detections": 1,
+        "true_positive": 1,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "beacon_periodicity": {
+        "detections": 3,
+        "true_positive": 3,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "dns_tunnel": {
+        "detections": 1,
+        "true_positive": 1,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "nxdomain_burst": {
+        "detections": 1,
+        "true_positive": 1,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "tls_legacy": {
+        "detections": 1,
+        "true_positive": 1,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "upload_volume": {
+        "detections": 1,
+        "true_positive": 1,
+        "on_benign_lookalike": 0,
+        "unmatched": 0,
+        "precision": 1.0
+      },
+      "ml_anomaly": {
+        "detections": 18,
+        "true_positive": 4,
+        "on_benign_lookalike": 1,
+        "unmatched": 13,
+        "precision": 0.222
+      }
+    },
+    "incident_recall": 1.0,
+    "detections_total": 29
+  },
+  "windows": {
+    "positive_rule": "window belongs to a labelled port scan, DNS tunnel, NXDOMAIN burst or upload",
+    "operating_points": {
+      "iforest": "score >= 0.691161 (validation quantile)",
+      "robust_mad": "max robust z >= 6.0 (validation quantile, at least 6)"
+    },
+    "subsets": {
+      "all_windows": {
+        "windows": 4336,
+        "positives": 20,
+        "iforest": {
+          "average_precision": 0.4901,
+          "recall_at_threshold": 0.85,
+          "precision_at_threshold": 0.472,
+          "flagged": 36
+        },
+        "robust_mad": {
+          "average_precision": 0.473,
+          "recall_at_threshold": 0.6,
+          "precision_at_threshold": 0.5,
+          "flagged": 24
+        }
+      },
+      "held_out": {
+        "windows": 1734,
+        "positives": 11,
+        "iforest": {
+          "average_precision": 0.8221,
+          "recall_at_threshold": 0.727,
+          "precision_at_threshold": 0.667,
+          "flagged": 12
+        },
+        "robust_mad": {
+          "average_precision": 1.0,
+          "recall_at_threshold": 1.0,
+          "precision_at_threshold": 1.0,
+          "flagged": 11
+        }
+      }
+    },
+    "curves": {
+      "iforest": [
+        [
+          0.6,
+          0.4444
+        ],
+        [
+          1.0,
+          0.3704
+        ],
+        [
+          1.0,
+          0.3279
+        ]
+      ],
+      "robust_mad": [
+        [
+          0.75,
+          0.5556
+        ],
+        [
+          1.0,
+          0.3704
+        ],
+        [
+          1.0,
+          0.3279
+        ]
+      ]
+    }
+  },
+  "generated_from": "seeded synthetic scenario; timings depend on the machine"
+}

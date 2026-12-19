@@ -1,0 +1,9 @@
+{"ts":1772445605.0,"uid":"CgA1","id.orig_h":"192.0.2.10","id.orig_p":51544,"id.resp_h":"198.51.100.20","id.resp_p":443,"proto":"tcp","service":"ssl","duration":1.25,"orig_bytes":1200,"resp_bytes":5400,"conn_state":"SF","history":"ShADadFf","orig_pkts":9,"resp_pkts":8,"payload":"R0VUIC9sb2dpbj9wdz1odW50ZXIy"}
+{"ts":1772445604.0,"uid":"CgB2","id.orig_h":"192.0.2.10","id.orig_p":53000,"id.resp_h":"198.51.100.53","id.resp_p":53,"proto":"udp","service":"dns","duration":0.02,"orig_bytes":40,"resp_bytes":120,"conn_state":"SF","orig_pkts":1,"resp_pkts":1}
+{"ts":1772445659.999999,"uid":"CgC3","id.orig_h":"2001:db8::10","id.orig_p":40000,"id.resp_h":"2001:db8::443","id.resp_p":443,"proto":"tcp","conn_state":"S0","history":"S"}
+{"ts":1772445660.0,"uid":"CgD4","id.orig_h":"192.0.2.11","id.orig_p":8,"id.resp_h":"192.0.2.1","id.resp_p":0,"proto":"icmp","duration":0.001,"orig_bytes":64,"resp_bytes":64,"conn_state":"OTH","orig_pkts":1,"resp_pkts":1}
+{"ts":1772445700.0,"uid":"CgE5","id.orig_h":"192.0.2.12","id.orig_p":40001,"id.resp_h":"198.51.100.77","id.resp_p":8443,"proto":"tcp","duration":0.5,"orig_bytes":300,"resp_bytes":900,"conn_state":"SF","orig_pkts":5,"resp_pkts":5}
+{"ts":1772445760.0,"uid":"CgF6","id.orig_h":"192.0.2.12","id.orig_p":40001,"id.resp_h":"198.51.100.77","id.resp_p":8443,"proto":"tcp","duration":0.5,"orig_bytes":310,"resp_bytes":880,"conn_state":"SF","orig_pkts":5,"resp_pkts":5}
+{"ts":1772445770.0,"uid":"CgG7","id.orig_h":"192.0.2.10"
+{"ts":1772445775.0,"uid":"CgG8","id.orig_h":"999.1.1.1","id.orig_p":1000,"id.resp_h":"198.51.100.20","id.resp_p":443,"proto":"tcp"}
+{"ts":1772445776.0,"uid":"CgG9","id.orig_h":"192.0.2.10","id.orig_p":1001,"id.resp_h":"198.51.100.20","id.resp_p":70000,"proto":"tcp"}

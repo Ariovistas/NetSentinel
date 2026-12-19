@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+.pytest_cache/
+
+# NetSentinel workspaces: databases, credentials and exports stay local
+.netsentinel/
+.netsentinel-*/
+*.db
+*.db-wal
+*.db-shm
+netsentinel-export-*.json
+
+# Never commit real captures or real logs
+*.pcap
+*.pcapng
+captures/
+
+# Secrets
+.env
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ruff_cache/
